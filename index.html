@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love 💞 Forever</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:#fff;
+  transition:1s;
+}
+
+/* STAR BACKGROUND */
+.stars{
+  width:100%;
+  height:100%;
+  background:url('image4.png');
+  position:absolute;
+  mix-blend-mode:screen;
+  animation:twinkle 15s infinite linear;
+  left:0; top:0;
+  z-index:-1;
+}
+@keyframes twinkle{
+  from{background-position:0 0;}
+  to{background-position:1000px 1000px;}
+}
+
+/* Hearts Floating */
+.heart{
+  position:absolute;
+  width:18px;height:18px;
+  background:pink;
+  transform:rotate(45deg);
+  animation:floatHearts 6s linear infinite;
+  opacity:0.8;
+  z-index:99;
+}
+.heart:before,.heart:after{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+  background:pink;border-radius:50%;
+}
+.heart:before{top:-9px;}
+.heart:after{left:-9px;}
+@keyframes floatHearts{
+  0%{transform:translateY(0) rotate(45deg);opacity:1;}
+ 100%{transform:translateY(-700px) rotate(45deg);opacity:0;}
+}
+
+/* Sections */
+section{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  width:100vw;
+  height:100vh;
+}
+.active{display:flex;}
+
+h1,h2{
+  font-family:'Great Vibes',cursive;
+  text-shadow:0 0 20px #ff1e56;
+}
+
+/* Romantic Login */
+.login-box{
+  background:rgba(255,255,255,0.15);
+  padding:50px;
+  border-radius:25px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 30px rgba(255,20,147,0.6);
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border:none;
+  border-radius:12px;
+  text-align:center;
+  font-size:1.1em;
+}
+button{
+  margin-top:20px;
+  background:white;
+  color:#ff006a;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1em;
+  cursor:pointer;
+  box-shadow:0 0 20px #fff;
+}
+button:hover{transform:scale(1.07);}
+
+#errorMsg{color:#fff;text-shadow:0 0 10px red;}
+
+/* FLIP CARD MEMORY PAGES */
+.flip-card{
+  width:280px;
+  height:350px;
+  perspective:1200px;
+  margin-bottom:25px;
+}
+.flip-inner{
+  width:100%;height:100%;
+  transition:transform .9s;
+  transform-style:preserve-3d;
+}
+.flip-card.flip .flip-inner{transform:rotateY(180deg);}
+.front,.back{
+  position:absolute;
+  width:100%;height:100%;
+  border-radius:20px;
+  backface-visibility:hidden;
+}
+.front{
+  background:#ffffff33;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:1.6em;
+  color:white;
+}
+.back{
+  transform:rotateY(180deg);
+}
+.back img{
+  width:100%;height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* PROPOSAL PAGE (NEW STYLE) */
+.proposal-container{
+  position:relative;
+  width:350px;height:350px;
+}
+
+/* Boy */
+.boy{
+  position:absolute;
+  left:10px; bottom:0;
+  width:140px;height:260px;
+  background:#c58a57;
+  border-radius:60px 60px 0 0;
+  animation:boyWalk 3s forwards;
+}
+.boy:before{
+  content:"";
+  position:absolute;
+  top:-70px;
+  width:100px;height:100px;
+  border-radius:50%;
+  background:#d9a574;
+}
+.boySuit{
+  position:absolute;
+  bottom:0;
+  width:140px;height:180px;
+  background:black;
+  border-radius:60px 60px 0 0;
+}
+
+/* Girl */
+.girl{
+  position:absolute;
+  right:10px; bottom:0;
+  width:140px;height:260px;
+  background:#ffe5e2;
+  border-radius:60px 60px 0 0;
+}
+.girl:before{
+  content:"";
+  position:absolute;
+  top:-75px;
+  width:105px;height:105px;
+  border-radius:50%;
+  background:#ffdbd4;
+}
+.girlDress{
+  position:absolute;
+  bottom:0;
+  width:140px;height:200px;
+  background:red;
+  border-radius:60px 60px 0 0;
+}
+
+@keyframes boyWalk{
+  from{transform:translateX(-280px);}
+  to{transform:translateX(0);}
+}
+
+/* Rose */
+.rose{
+  position:absolute;
+  bottom:180px;
+  left:85px;
+  width:12px;height:65px;
+  background:green;border-radius:5px;
+  opacity:0;
+}
+.rose:after{
+  content:'';
+  position:absolute;
+  top:-22px;left:-10px;
+  width:35px;height:35px;
+  background:red;
+  border-radius:50%;
+  box-shadow:0 0 18px red;
+}
+
+/* Hug animation */
+.hugAnimation{
+  animation:hug 2.5s forwards;
+}
+@keyframes hug{
+  from{transform:translateX(0);}
+  to{transform:translateX(50px);}
+}
+
+.accept{
+  background:linear-gradient(90deg,#ff5fa2,#ff1e56);
+  color:white;
+  box-shadow:0 0 20px #ff1e56;
+  margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- 🎵 Remo BGM -->
+<audio id="bgm" src="remo_bgm.mp3" autoplay loop></audio>
+
+<script>
+function hearts(){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=(3+Math.random()*4)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(hearts,500);
+</script>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="active">
+  <div class="login-box">
+    <h1>Welcome My Love ❤️</h1>
+    <input id="user" type="text" placeholder="Your Name Princess in caps 💕">
+    <input id="pass" type="password" placeholder="Committed date as ddmmyyyy 💘">
+    <button onclick="login()">Enter 💞</button>
+    <p id="errorMsg"></p>
+  </div>
+</section>
+
+<!-- MEMORY PAGES (FLIP CARDS) -->
+<section id="page1">
+  <h2>In your smile, I see something more beautiful than the stars ✨</h2>
+  <div class="flip-card" onclick="this.classList.toggle('flip')">
+    <div class="flip-inner">
+     <div class="front">Tap Me to unlock magic behind it💓</div>
+     <div class="back"><img src="image1.jpg"></div>
+    </div>
+  </div>
+  <button onclick="nextPage(2)">Next magic ➜</button>
+</section>
+
+<section id="page2">
+  <h2>Every moment with you is a heartbeat I never want to stop 😍</h2>
+  <div class="flip-card" onclick="this.classList.toggle('flip')">
+    <div class="flip-inner">
+     <div class="front">Tap Me to unlock magic behind it💓</div>
+     <div class="back"><img src="image2.jpg"></div>
+    </div>
+  </div>
+  <button onclick="nextPage(3)">Next magic ➜</button>
+</section>
+
+<section id="page3">
+  <h2>You didn’t just steal my heart — you made it feel like home 💘</h2>
+  <div class="flip-card" onclick="this.classList.toggle('flip')">
+    <div class="flip-inner">
+     <div class="front">Tap Me to unlock magic behind it💓</div>
+     <div class="back"><img src="image3.jpg"></div>
+    </div>
+  </div>
+  <button onclick="nextPage(4)">Next a special magic for you ➜</button>
+</section>
+
+<!-- FINAL PROPOSAL PAGE -->
+<section id="page4">
+  <div class="proposal-container">
+    <div class="boy"><div class="boySuit"></div></div>
+    <div class="girl"><div class="girlDress"></div></div>
+    <div class="rose"></div>
+  </div>
+  <h1 class="proposal-text">Will you be mine forever? 💞🌹</h1>
+  <button class="accept" onclick="acceptProposal()">YES 💖</button>
+</section>
+
+<script>
+let current=1;
+function login(){
+ const u=document.getElementById("user").value.trim();
+ const p=document.getElementById("pass").value.trim();
+ if(u==="ATHIFAFAZIL" && p==="1732022"){
+   document.getElementById("bgm").play();
+   document.getElementById("login").classList.remove("active");
+   document.getElementById("page1").classList.add("active");
+ }else{
+   document.getElementById("errorMsg").textContent="Wrong Love Code 💔";
+ }
+}
+
+function nextPage(num){
+ document.getElementById("page"+current).classList.remove("active");
+ document.getElementById("page"+num).classList.add("active");
+ current=num;
+}
+
+function acceptProposal(){
+ const rose=document.querySelector(".rose");
+ const boy=document.querySelector(".boy");
+
+ rose.style.opacity=1;
+ rose.animate([
+   {transform:"translateX(0)"},
+   {transform:"translateX(100px) translateY(-50px)"}
+ ],{duration:2500,fill:"forwards"});
+
+ setTimeout(()=>{
+   boy.classList.add("hugAnimation");
+   document.querySelector(".proposal-text").textContent="I LOVE YOU BABY 🥺💍💕";
+   document.body.style.background="radial-gradient(circle,#ff0077,#1b0029)";
+ },2600);
+}
+</script>
+
+</body>
+</html>
